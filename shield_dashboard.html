@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AEGIS SHIELD — Movie Anti-Piracy War Room</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600&family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f3ef;
+    --surface: #ffffff;
+    --surface2: #f0ede8;
+    --border: #ddd9d2;
+    --ink: #1a1814;
+    --ink-dim: #6b665e;
+    --ink-muted: #aaa59e;
+    --red: #c0392b;
+    --red-light: #fdf0ee;
+    --red-border: #f0c4be;
+    --amber: #c07b1a;
+    --amber-light: #fdf6e8;
+    --amber-border: #f0d89e;
+    --green: #1a7c4c;
+    --green-light: #edfaf3;
+    --green-border: #b8e8d0;
+    --accent: #1a1814;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    min-height: 100vh;
+  }
+
+  /* Top nav */
+  .topnav {
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    padding: 0 32px;
+    height: 56px;
+    gap: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-logo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 5px;
+    color: white;
+    margin-right: 40px;
+  }
+
+  .nav-logo span {
+    color: #c09050;
+    margin-left: 6px;
+    font-weight: 300;
+    font-size: 13px;
+    letter-spacing: 3px;
+  }
+
+  .nav-links {
+    display: flex;
+    height: 100%;
+    gap: 0;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: rgba(255,255,255,0.5);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s;
+  }
+
+  .nav-link:hover { color: rgba(255,255,255,0.8); }
+
+  .nav-link.active {
+    color: white;
+    border-bottom-color: #c09050;
+  }
+
+  .nav-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .war-room-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(192,57,43,0.2);
+    border: 1px solid rgba(192,57,43,0.4);
+    border-radius: 3px;
+    padding: 5px 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #e07060;
+  }
+
+  .war-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #e07060;
+    animation: war-pulse 1s infinite;
+  }
+
+  @keyframes war-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  /* Main layout */
+  .layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: calc(100vh - 56px);
+  }
+
+  /* Left panel */
+  .left-panel {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* Movie cards */
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .movie-card {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.15s;
+    margin-bottom: 8px;
+  }
+
+  .movie-card:hover { border-color: var(--ink-dim); }
+
+  .movie-card.active {
+    border-color: var(--ink);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  .movie-card-top {
+    background: var(--ink);
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .movie-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: white;
+  }
+
+  .movie-tier {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 1px;
+    color: #c09050;
+    background: rgba(192,144,80,0.15);
+    padding: 2px 7px;
+    border-radius: 2px;
+    border: 1px solid rgba(192,144,80,0.3);
+  }
+
+  .movie-card-body {
+    padding: 10px 14px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+  }
+
+  .movie-stat {
+    text-align: center;
+    padding: 6px 0;
+  }
+
+  .movie-stat-val {
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    color: var(--ink);
+  }
+
+  .movie-stat-val.red { color: var(--red); }
+  .movie-stat-val.green { color: var(--green); }
+
+  .movie-stat-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 8px;
+    color: var(--ink-muted);
+    letter-spacing: 1px;
+    margin-top: 1px;
+  }
+
+  .movie-progress {
+    padding: 0 14px 12px;
+  }
+
+  .progress-bar-bg {
+    height: 3px;
+    background: var(--surface2);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--ink);
+    border-radius: 2px;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    color: var(--ink-muted);
+    margin-top: 5px;
+  }
+
+  /* Threat sources */
+  .threat-source {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .threat-source:last-child { border-bottom: none; }
+
+  .threat-icon {
+    width: 28px; height: 28px;
+    border-radius: 4px;
+    background: var(--surface2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  .threat-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .threat-count {
+    margin-left: auto;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+  }
+
+  .threat-count.high { color: var(--red); }
+  .threat-count.med { color: var(--amber); }
+  .threat-count.low { color: var(--green); }
+
+  /* Main panel */
+  .main-panel {
+    padding: 28px 32px;
+    overflow-y: auto;
+  }
+
+  /* War room header */
+  .war-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    padding-bottom: 24px;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .war-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: var(--ink);
+  }
+
+  .war-sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-dim);
+    margin-top: 4px;
+    letter-spacing: 1px;
+  }
+
+  .war-days {
+    text-align: right;
+  }
+
+  .days-number {
+    font-family: 'Oswald', sans-serif;
+    font-size: 48px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .days-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--ink-muted);
+  }
+
+  /* Stats row */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+
+  .stat-cell {
+    background: var(--surface);
+    padding: 20px 16px;
+    text-align: center;
+  }
+
+  .stat-cell-val {
+    font-family: 'Oswald', sans-serif;
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: var(--ink);
+  }
+
+  .stat-cell-val.red { color: var(--red); }
+  .stat-cell-val.amber { color: var(--amber); }
+  .stat-cell-val.green { color: var(--green); }
+
+  .stat-cell-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+  }
+
+  /* Enforcement table */
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .table-head {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface2);
+  }
+
+  .table-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--ink-muted);
+    text-align: left;
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border);
+    font-weight: 400;
+    text-transform: uppercase;
+  }
+
+  td {
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    vertical-align: middle;
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  tr:hover td { background: var(--surface2); }
+
+  .td-platform {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 0.5px;
+  }
+
+  .td-url {
+    color: var(--ink-dim);
+    max-width: 240px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .td-time {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-muted);
+  }
+
+  .badge {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    font-weight: 500;
+  }
+
+  .badge-red { background: var(--red-light); color: var(--red); border: 1px solid var(--red-border); }
+  .badge-amber { background: var(--amber-light); color: var(--amber); border: 1px solid var(--amber-border); }
+  .badge-green { background: var(--green-light); color: var(--green); border: 1px solid var(--green-border); }
+  .badge-grey { background: var(--surface2); color: var(--ink-dim); border: 1px solid var(--border); }
+
+  /* Timeline */
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+
+  .timeline-item {
+    display: flex;
+    gap: 16px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .timeline-item:last-child { border-bottom: none; }
+
+  .tl-time {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--ink-muted);
+    flex-shrink: 0;
+    width: 65px;
+    padding-top: 2px;
+  }
+
+  .tl-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  .tl-dot.red { background: var(--red); }
+  .tl-dot.amber { background: var(--amber); }
+  .tl-dot.green { background: var(--green); }
+  .tl-dot.grey { background: var(--ink-muted); }
+
+  .tl-content { flex: 1; }
+
+  .tl-title { font-size: 12px; font-weight: 500; color: var(--ink); }
+
+  .tl-desc { font-size: 11px; color: var(--ink-dim); margin-top: 2px; }
+
+  /* Bottom grid */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .panel-head {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .panel-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+  }
+
+  .panel-body { padding: 20px; }
+
+  .btn {
+    padding: 8px 16px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    transition: all 0.15s;
+  }
+
+  .btn-dark {
+    background: var(--ink);
+    color: white;
+  }
+
+  .btn-dark:hover { background: #333; }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--ink-dim);
+    border: 1px solid var(--border);
+  }
+
+  .btn-outline:hover { border-color: var(--ink-dim); color: var(--ink); }
+
+  .btn-red {
+    background: var(--red-light);
+    color: var(--red);
+    border: 1px solid var(--red-border);
+  }
+
+  /* Scan frequency */
+  .freq-display {
+    text-align: center;
+    padding: 20px 0;
+  }
+
+  .freq-number {
+    font-family: 'Oswald', sans-serif;
+    font-size: 52px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1;
+  }
+
+  .freq-unit {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--ink-dim);
+    margin-top: 4px;
+  }
+
+  .freq-targets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 16px;
+    justify-content: center;
+  }
+
+  .freq-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    color: var(--ink-dim);
+  }
+
+  /* Staydown */
+  .staydown-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+  }
+
+  .staydown-item:last-child { border-bottom: none; }
+
+  .staydown-url {
+    color: var(--ink-dim);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .staydown-check {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    color: var(--ink-muted);
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="topnav">
+  <div class="nav-logo">AEGIS <span>SHIELD</span></div>
+  <div class="nav-links">
+    <div class="nav-link active">WAR ROOM</div>
+    <div class="nav-link">DNA VAULT</div>
+    <div class="nav-link">DMCA HISTORY</div>
+    <div class="nav-link">STAYDOWN</div>
+    <div class="nav-link">REPORTS</div>
+    <div class="nav-link">SETTINGS</div>
+  </div>
+  <div class="nav-right">
+    <div class="war-room-badge">
+      <div class="war-dot"></div>
+      WAR ROOM ACTIVE
+    </div>
+    <button class="btn btn-dark" style="font-size:10px; padding: 7px 14px;">+ NEW MOVIE</button>
+  </div>
+</nav>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- LEFT PANEL -->
+  <div class="left-panel">
+
+    <div>
+      <div class="section-label">ACTIVE PROTECTION</div>
+
+      <div class="movie-card active">
+        <div class="movie-card-top">
+          <div class="movie-title">AVATAR: FIRE</div>
+          <div class="movie-tier">ELITE</div>
+        </div>
+        <div class="movie-card-body">
+          <div class="movie-stat">
+            <div class="movie-stat-val red">847</div>
+            <div class="movie-stat-label">VIOLATIONS</div>
+          </div>
+          <div class="movie-stat">
+            <div class="movie-stat-val green">843</div>
+            <div class="movie-stat-label">REMOVED</div>
+          </div>
+          <div class="movie-stat">
+            <div class="movie-stat-val">63</div>
+            <div class="movie-stat-label">DAYS LEFT</div>
+          </div>
+        </div>
+        <div class="movie-progress">
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" style="width: 30%"></div>
+          </div>
+          <div class="progress-label">
+            <span>DAY 27 OF 90</span>
+            <span>30%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="movie-card">
+        <div class="movie-card-top">
+          <div class="movie-title">THE CROW II</div>
+          <div class="movie-tier">PREMIUM</div>
+        </div>
+        <div class="movie-card-body">
+          <div class="movie-stat">
+            <div class="movie-stat-val">412</div>
+            <div class="movie-stat-label">VIOLATIONS</div>
+          </div>
+          <div class="movie-stat">
+            <div class="movie-stat-val green">409</div>
+            <div class="movie-stat-label">REMOVED</div>
+          </div>
+          <div class="movie-stat">
+            <div class="movie-stat-val">41</div>
+            <div class="movie-stat-label">DAYS LEFT</div>
+          </div>
+        </div>
+        <div class="movie-progress">
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" style="width: 54%"></div>
+          </div>
+          <div class="progress-label">
+            <span>DAY 49 OF 90</span>
+            <span>54%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="movie-card">
+        <div class="movie-card-top">
+          <div class="movie-title">BORDERLANDS 2</div>
+          <div class="movie-tier">STANDARD</div>
+        </div>
+        <div class="movie-card-body">
+          <div class="movie-stat">
+            <div class="movie-stat-val">89</div>
+            <div class="movie-stat-label">VIOLATIONS</div>
+          </div>
+          <div class="movie-stat">
+            <div class="movie-stat-val green">89</div>
+            <div class="movie-stat-label">REMOVED</div>
+          </div>
+          <div class="movie-stat">
+            <div class="movie-stat-val">8</div>
+            <div class="movie-stat-label">DAYS LEFT</div>
+          </div>
+        </div>
+        <div class="movie-progress">
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" style="width: 91%"></div>
+          </div>
+          <div class="progress-label">
+            <span>DAY 82 OF 90</span>
+            <span>91%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">TOP THREAT SOURCES</div>
+      <div class="threat-source">
+        <div class="threat-icon">✈</div>
+        <div>
+          <div class="threat-name">Telegram</div>
+          <div style="font-size:11px; color: var(--ink-muted);">312 violations</div>
+        </div>
+        <div class="threat-count high">HIGH</div>
+      </div>
+      <div class="threat-source">
+        <div class="threat-icon">⬡</div>
+        <div>
+          <div class="threat-name">YTS / 1337x</div>
+          <div style="font-size:11px; color: var(--ink-muted);">241 violations</div>
+        </div>
+        <div class="threat-count high">HIGH</div>
+      </div>
+      <div class="threat-source">
+        <div class="threat-icon">◎</div>
+        <div>
+          <div class="threat-name">Reddit</div>
+          <div style="font-size:11px; color: var(--ink-muted);">144 violations</div>
+        </div>
+        <div class="threat-count med">MED</div>
+      </div>
+      <div class="threat-source">
+        <div class="threat-icon">▲</div>
+        <div>
+          <div class="threat-name">Mega.nz</div>
+          <div style="font-size:11px; color: var(--ink-muted);">89 violations</div>
+        </div>
+        <div class="threat-count med">MED</div>
+      </div>
+      <div class="threat-source">
+        <div class="threat-icon">◈</div>
+        <div>
+          <div class="threat-name">Discord</div>
+          <div style="font-size:11px; color: var(--ink-muted);">61 violations</div>
+        </div>
+        <div class="threat-count low">LOW</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MAIN PANEL -->
+  <div class="main-panel">
+
+    <!-- War room header -->
+    <div class="war-header">
+      <div>
+        <div class="war-title">AVATAR: FIRE AND ASH</div>
+        <div class="war-sub">20th Century Studios · ELITE TIER · Started March 20, 2026 · Expires June 18, 2026</div>
+        <div style="display: flex; gap: 8px; margin-top: 12px;">
+          <button class="btn btn-dark">↓ FULL REPORT</button>
+          <button class="btn btn-outline">SCAN NOW</button>
+          <button class="btn btn-red">EMERGENCY SWEEP</button>
+        </div>
+      </div>
+      <div class="war-days">
+        <div class="days-number">63</div>
+        <div class="days-label">DAYS REMAINING</div>
+        <div style="font-family:'IBM Plex Mono',monospace; font-size: 10px; color: var(--ink-muted); margin-top: 4px;">SCAN EVERY 60 SEC</div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-cell">
+        <div class="stat-cell-val red">847</div>
+        <div class="stat-cell-label">VIOLATIONS FOUND</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-cell-val green">843</div>
+        <div class="stat-cell-label">REMOVED</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-cell-val">4</div>
+        <div class="stat-cell-label">PENDING</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-cell-val amber">1,204</div>
+        <div class="stat-cell-label">DMCA FILED</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-cell-val">312</div>
+        <div class="stat-cell-label">URLS DE-INDEXED</div>
+      </div>
+    </div>
+
+    <!-- Live enforcement table -->
+    <div class="table-wrap">
+      <div class="table-head">
+        <span class="table-title">LIVE ENFORCEMENT FEED</span>
+        <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink-muted);">AUTO-FILING · REAL TIME</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>PLATFORM</th>
+            <th>URL / CHANNEL</th>
+            <th>MATCH</th>
+            <th>DETECTED</th>
+            <th>DMCA</th>
+            <th>STATUS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="td-platform">TELEGRAM</span></td>
+            <td><span class="td-url">t.me/hd_leaks_2026 — 4K CAM RIP</span></td>
+            <td><span class="badge badge-red">98%</span></td>
+            <td class="td-time">2m ago</td>
+            <td><span class="badge badge-amber">FILING</span></td>
+            <td><span class="badge badge-amber">ACTIVE</span></td>
+          </tr>
+          <tr>
+            <td><span class="td-platform">YTS.MX</span></td>
+            <td><span class="td-url">yts.mx/movies/avatar-fire-2026</span></td>
+            <td><span class="badge badge-red">100%</span></td>
+            <td class="td-time">14m ago</td>
+            <td><span class="badge badge-green">FILED</span></td>
+            <td><span class="badge badge-amber">PENDING</span></td>
+          </tr>
+          <tr>
+            <td><span class="td-platform">REDDIT</span></td>
+            <td><span class="td-url">r/piracy — Avatar Fire 1080p WEBRip</span></td>
+            <td><span class="badge badge-red">96%</span></td>
+            <td class="td-time">31m ago</td>
+            <td><span class="badge badge-green">FILED</span></td>
+            <td><span class="badge badge-amber">PENDING</span></td>
+          </tr>
+          <tr>
+            <td><span class="td-platform">MEGA.NZ</span></td>
+            <td><span class="td-url">mega.nz/file/AXg2... — Full movie</span></td>
+            <td><span class="badge badge-red">99%</span></td>
+            <td class="td-time">1h ago</td>
+            <td><span class="badge badge-green">FILED</span></td>
+            <td><span class="badge badge-green">REMOVED</span></td>
+          </tr>
+          <tr>
+            <td><span class="td-platform">1337X</span></td>
+            <td><span class="td-url">1337x.to/torrent/avatar-fire-hdcam</span></td>
+            <td><span class="badge badge-red">97%</span></td>
+            <td class="td-time">2h ago</td>
+            <td><span class="badge badge-green">FILED</span></td>
+            <td><span class="badge badge-green">REMOVED</span></td>
+          </tr>
+          <tr>
+            <td><span class="td-platform">DISCORD</span></td>
+            <td><span class="td-url">Server: MovieLeaks — #avatar-2026</span></td>
+            <td><span class="badge badge-amber">91%</span></td>
+            <td class="td-time">3h ago</td>
+            <td><span class="badge badge-green">FILED</span></td>
+            <td><span class="badge badge-green">REMOVED</span></td>
+          </tr>
+          <tr>
+            <td><span class="td-platform">GOOGLE</span></td>
+            <td><span class="td-url">watchavatar2026.ru — streaming site</span></td>
+            <td><span class="badge badge-red">100%</span></td>
+            <td class="td-time">4h ago</td>
+            <td><span class="badge badge-green">FILED</span></td>
+            <td><span class="badge badge-green">DE-INDEXED</span></td>
+          </tr>
+          <tr>
+            <td><span class="td-platform">TIKTOK</span></td>
+            <td><span class="td-url">@movieclips2026 — 14min clip</span></td>
+            <td><span class="badge badge-amber">88%</span></td>
+            <td class="td-time">5h ago</td>
+            <td><span class="badge badge-green">FILED</span></td>
+            <td><span class="badge badge-green">REMOVED</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Bottom two col -->
+    <div class="two-col">
+
+      <!-- Activity timeline -->
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">ENFORCEMENT TIMELINE</span>
+          <span style="font-family:'IBM Plex Mono',monospace; font-size:9px; color:var(--ink-muted);">TODAY</span>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="tl-time">09:42</div>
+            <div class="tl-dot red"></div>
+            <div class="tl-content">
+              <div class="tl-title">New leak detected — Telegram</div>
+              <div class="tl-desc">4K CAM RIP — t.me/hd_leaks_2026 · DMCA filing initiated</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-time">08:17</div>
+            <div class="tl-dot green"></div>
+            <div class="tl-content">
+              <div class="tl-title">Removal confirmed — YTS.MX</div>
+              <div class="tl-desc">Torrent page removed · Staydown watching active</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-time">07:31</div>
+            <div class="tl-dot amber"></div>
+            <div class="tl-content">
+              <div class="tl-title">DMCA escalated — 1337x hosting provider</div>
+              <div class="tl-desc">Direct notice sent to Frantech Solutions (ISP)</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-time">05:54</div>
+            <div class="tl-dot green"></div>
+            <div class="tl-content">
+              <div class="tl-title">De-indexed from Google — 14 URLs</div>
+              <div class="tl-desc">Search Console removal confirmed · Bing pending</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-time">03:20</div>
+            <div class="tl-dot green"></div>
+            <div class="tl-content">
+              <div class="tl-title">Overnight sweep complete</div>
+              <div class="tl-desc">41 scans · 7 violations · 7 removed · 0 pending</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-time">00:00</div>
+            <div class="tl-dot grey"></div>
+            <div class="tl-content">
+              <div class="tl-title">Daily report generated</div>
+              <div class="tl-desc">Sent to 20thCenturyStudios security team</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: scan freq + staydown -->
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-title">SCAN CONFIGURATION</span>
+            <span class="badge badge-grey">ELITE TIER</span>
+          </div>
+          <div class="panel-body">
+            <div class="freq-display">
+              <div class="freq-number">60</div>
+              <div class="freq-unit">SECONDS PER SCAN</div>
+            </div>
+            <div class="freq-targets">
+              <span class="freq-tag">TELEGRAM</span>
+              <span class="freq-tag">REDDIT</span>
+              <span class="freq-tag">YTS</span>
+              <span class="freq-tag">1337X</span>
+              <span class="freq-tag">MEGA.NZ</span>
+              <span class="freq-tag">DISCORD</span>
+              <span class="freq-tag">TIKTOK</span>
+              <span class="freq-tag">GOOGLE</span>
+              <span class="freq-tag">BING</span>
+              <span class="freq-tag">COOMER.SU</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-title">STAYDOWN WATCHLIST</span>
+            <span style="font-family:'IBM Plex Mono',monospace; font-size:9px; color:var(--ink-muted);">247 URLS</span>
+          </div>
+          <div class="panel-body" style="padding: 0 20px;">
+            <div class="staydown-item">
+              <span class="staydown-url">yts.mx/movies/avatar-fire...</span>
+              <span class="staydown-check">checked 2m ago</span>
+            </div>
+            <div class="staydown-item">
+              <span class="staydown-url">1337x.to/torrent/avatar-hd...</span>
+              <span class="staydown-check">checked 2m ago</span>
+            </div>
+            <div class="staydown-item">
+              <span class="staydown-url">rarbgproxy.com/avatar2026</span>
+              <span class="staydown-check">checked 3m ago</span>
+            </div>
+            <div class="staydown-item">
+              <span class="staydown-url">watchmovie.ru/avatar-fire</span>
+              <span class="staydown-check">checked 3m ago</span>
+            </div>
+            <div class="staydown-item" style="justify-content: center; padding: 10px 0;">
+              <span style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink-muted); cursor:pointer;">+ 243 more URLs watching →</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+      link.classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('.movie-card').forEach(card => {
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.movie-card').forEach(c => c.classList.remove('active'));
+      card.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
